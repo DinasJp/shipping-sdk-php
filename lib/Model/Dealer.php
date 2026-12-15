@@ -36,6 +36,7 @@ use \Dinas\ShippingSdk\ObjectSerializer;
  * Dealer Class Doc Comment
  *
  * @category Class
+ * @description The dealer is a company or a person: a company_name, or a last_name with a first_name
  * @package  Dinas\ShippingSdk
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,6 +62,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'string',
         'phone' => 'string',
         'code' => 'string',
+        'company_name' => 'string',
         'last_name' => 'string',
         'first_name' => 'string',
         'middle_name' => 'string',
@@ -78,6 +80,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'email',
         'phone' => null,
         'code' => null,
+        'company_name' => null,
         'last_name' => null,
         'first_name' => null,
         'middle_name' => null,
@@ -93,8 +96,9 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => false,
         'phone' => true,
         'code' => false,
-        'last_name' => false,
-        'first_name' => false,
+        'company_name' => true,
+        'last_name' => true,
+        'first_name' => true,
         'middle_name' => true,
         'curator' => true
     ];
@@ -188,6 +192,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'email',
         'phone' => 'phone',
         'code' => 'code',
+        'company_name' => 'company_name',
         'last_name' => 'last_name',
         'first_name' => 'first_name',
         'middle_name' => 'middle_name',
@@ -203,6 +208,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'setEmail',
         'phone' => 'setPhone',
         'code' => 'setCode',
+        'company_name' => 'setCompanyName',
         'last_name' => 'setLastName',
         'first_name' => 'setFirstName',
         'middle_name' => 'setMiddleName',
@@ -218,6 +224,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         'email' => 'getEmail',
         'phone' => 'getPhone',
         'code' => 'getCode',
+        'company_name' => 'getCompanyName',
         'last_name' => 'getLastName',
         'first_name' => 'getFirstName',
         'middle_name' => 'getMiddleName',
@@ -284,6 +291,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('company_name', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('middle_name', $data ?? [], null);
@@ -332,17 +340,15 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = "invalid value for 'code', the character length must be smaller than or equal to 20.";
         }
 
-        if ($this->container['last_name'] === null) {
-            $invalidProperties[] = "'last_name' can't be null";
+        if (!is_null($this->container['company_name']) && (mb_strlen($this->container['company_name']) > 100)) {
+            $invalidProperties[] = "invalid value for 'company_name', the character length must be smaller than or equal to 100.";
         }
-        if ((mb_strlen($this->container['last_name']) > 50)) {
+
+        if (!is_null($this->container['last_name']) && (mb_strlen($this->container['last_name']) > 50)) {
             $invalidProperties[] = "invalid value for 'last_name', the character length must be smaller than or equal to 50.";
         }
 
-        if ($this->container['first_name'] === null) {
-            $invalidProperties[] = "'first_name' can't be null";
-        }
-        if ((mb_strlen($this->container['first_name']) > 50)) {
+        if (!is_null($this->container['first_name']) && (mb_strlen($this->container['first_name']) > 50)) {
             $invalidProperties[] = "invalid value for 'first_name', the character length must be smaller than or equal to 50.";
         }
 
@@ -466,9 +472,47 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets company_name
+     *
+     * @return string|null
+     */
+    public function getCompanyName()
+    {
+        return $this->container['company_name'];
+    }
+
+    /**
+     * Sets company_name
+     *
+     * @param string|null $company_name Dealer company name. Required without last_name and first_name
+     *
+     * @return self
+     */
+    public function setCompanyName($company_name)
+    {
+        if (is_null($company_name)) {
+            array_push($this->openAPINullablesSetToNull, 'company_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('company_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($company_name) && (mb_strlen($company_name) > 100)) {
+            throw new \InvalidArgumentException('invalid length for $company_name when calling Dealer., must be smaller than or equal to 100.');
+        }
+
+        $this->container['company_name'] = $company_name;
+
+        return $this;
+    }
+
+    /**
      * Gets last_name
      *
-     * @return string
+     * @return string|null
      */
     public function getLastName()
     {
@@ -478,16 +522,23 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets last_name
      *
-     * @param string $last_name Dealer last name
+     * @param string|null $last_name Dealer last name. Required without company_name
      *
      * @return self
      */
     public function setLastName($last_name)
     {
         if (is_null($last_name)) {
-            throw new \InvalidArgumentException('non-nullable last_name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'last_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($last_name) > 50)) {
+        if (!is_null($last_name) && (mb_strlen($last_name) > 50)) {
             throw new \InvalidArgumentException('invalid length for $last_name when calling Dealer., must be smaller than or equal to 50.');
         }
 
@@ -499,7 +550,7 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets first_name
      *
-     * @return string
+     * @return string|null
      */
     public function getFirstName()
     {
@@ -509,16 +560,23 @@ class Dealer implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets first_name
      *
-     * @param string $first_name Dealer first name
+     * @param string|null $first_name Dealer first name. Required without company_name
      *
      * @return self
      */
     public function setFirstName($first_name)
     {
         if (is_null($first_name)) {
-            throw new \InvalidArgumentException('non-nullable first_name cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'first_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('first_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-        if ((mb_strlen($first_name) > 50)) {
+        if (!is_null($first_name) && (mb_strlen($first_name) > 50)) {
             throw new \InvalidArgumentException('invalid length for $first_name when calling Dealer., must be smaller than or equal to 50.');
         }
 
