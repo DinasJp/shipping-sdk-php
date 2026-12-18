@@ -392,7 +392,7 @@ class Port implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets code
      *
-     * @param string|null $code code
+     * @param string|null $code UN/LOCODE, e.g. JPTOY
      *
      * @return self
      */

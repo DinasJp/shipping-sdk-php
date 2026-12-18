@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 **ship_date_limit** | [**\Dinas\ShippingSdk\Model\ShipDateLimit**](ShipDateLimit.md) | Car should be sent after or before the given date. **Cannot be used together with &#39;hold&#39; field.** | [optional]
 **note** | **string** | Any comments | [optional]
 **dealer** | [**\Dinas\ShippingSdk\Model\Dealer**](Dealer.md) |  | [optional]
-**pol** | **string** | Loading port code (e.g. TOY, OSA, KWS) |
+**pol** | **string** | Loading port UN/LOCODE (e.g. JPTOY, JPOSA, JPKWS); the old three-letter code (TOY, OSA, KWS) is accepted too |
 **hold** | **bool** | Changes the &#39;Do not ship&#39; status. true &#x3D; place on hold, false &#x3D; release from hold. **Cannot be used together with &#39;ship_date_limit&#39;**. | [optional]
 **meta** | **object** | Arbitrary metadata. For example, &#x60;stock_id&#x60; for your local car id | [optional]
 

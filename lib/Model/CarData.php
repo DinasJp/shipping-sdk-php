@@ -1594,7 +1594,7 @@ class CarData implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets pol
      *
-     * @param string $pol Loading port code (e.g. TOY, OSA, KWS)
+     * @param string $pol Loading port UN/LOCODE (e.g. JPTOY, JPOSA, JPKWS); the old three-letter code (TOY, OSA, KWS) is accepted too
      *
      * @return self
      */
